@@ -15,25 +15,19 @@ public class CandidateService {
         totalVoters = 300;
     }
 
-    // ================= ПРОВЕРКИ ДЛЯ Candidate =================
-
     public static boolean isValidSurname(String value) {
         if (value == null || value.trim().isEmpty()) return false;
-        // Буквы (рус/лат), пробел, дефис и точка (для инициалов); длина 2..50
         return value.trim().matches("[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z\\- .]{1,49}");
     }
 
     public static boolean isValidBirthDate(String value) {
         if (value == null || value.trim().isEmpty()) return false;
-        // строго ДД.ММ.ГГГГ
         return value.trim().matches("\\d{2}\\.\\d{2}\\.\\d{4}");
     }
 
     public static boolean isValidVotes(int value) {
         return value >= 0;
     }
-
-    // ================= ОСТАЛЬНЫЕ МЕТОДЫ =================
 
     public static int getTotalVoters() { return totalVoters; }
 
@@ -89,19 +83,42 @@ public class CandidateService {
 
     public static void fillCandidates() {
         Scanner sc = new Scanner(System.in, "cp1251");
-        System.out.println("Введите общее количество избирателей=> ");
-        setTotalVoters(sc.nextInt());
-        sc.nextLine();
 
-        System.out.println("Введите количество кандидатов=> ");
-        int n = sc.nextInt();
-        sc.nextLine();
+        while (true) {
+            System.out.println("Введите общее количество избирателей=> ");
+            if (sc.hasNextInt()) {
+                int tv = sc.nextInt();
+                sc.nextLine();
+                if (tv > 0) {
+                    setTotalVoters(tv);
+                    break;
+                }
+                System.out.println("Недопустимое значение ! (должно быть > 0)");
+            } else {
+                sc.nextLine();
+                System.out.println("Недопустимое значение ! (введите целое число)");
+            }
+        }
+
+        int n;
+        while (true) {
+            System.out.println("Введите количество кандидатов=> ");
+            if (sc.hasNextInt()) {
+                n = sc.nextInt();
+                sc.nextLine();
+                if (n > 0) break;
+                System.out.println("Недопустимое значение ! (должно быть > 0)");
+            } else {
+                sc.nextLine();
+                System.out.println("Недопустимое значение ! (введите целое число)");
+            }
+        }
 
         Candidate[] arr = new Candidate[n];
         System.out.println("Введите информацию о кандидатах: ");
         for (int i = 0; i < arr.length; i++) {
             System.out.println("Кандидат " + (i + 1) + "=>");
-            arr[i] = new Candidate(sc); // передаём тот же Scanner
+            arr[i] = new Candidate(sc);
         }
         candidates = arr;
     }

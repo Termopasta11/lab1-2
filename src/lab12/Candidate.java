@@ -7,15 +7,10 @@ public class Candidate {
     private String birthDate;
     private int votes;
 
-    private static Candidate[] candidates;
-    private static int totalVoters;
-
-
-
     public Candidate(String surname, String birthDate, int votes) {
-        this.surname = surname;
-        this.birthDate = birthDate;
-        this.votes = votes;
+        this.setSurname(surname);
+        this.setBirthDate(birthDate);
+        this.setVotes(votes);
     }
 
     public Candidate() {
@@ -36,22 +31,30 @@ public class Candidate {
     public String getSurname() { return this.surname; }
 
     public void setSurname(String value) {
-        if (value.isEmpty()) System.out.println("Недопустимое значение !");
-        else this.surname = value;
+        if (CandidateService.isValidSurname(value)) {
+            this.surname = value.trim();
+        } else {
+            System.out.println("Недопустимое значение ! (фамилия должна содержать только буквы, пробел или дефис, без цифр)");
+        }
     }
 
-    public String getBirthDate() { return birthDate; }
+    public String getBirthDate() { return this.birthDate; }
 
     public void setBirthDate(String birthDate) {
-        if (birthDate.isEmpty()) System.out.println("Недопустимое значение !");
-        else this.birthDate = birthDate;
+        if (CandidateService.isValidBirthDate(birthDate)) {
+            this.birthDate = birthDate.trim();
+        } else {
+            System.out.println("Недопустимое значение ! (дата должна быть в формате ДД.ММ.ГГГГ)");
+        }
     }
 
-    public int getVotes() { return votes; }
+    public int getVotes() { return this.votes; }
 
     public void setVotes(int votes) {
-        if (votes < 0) System.out.println("Недопустимое значение !");
-        else this.votes = votes;
+        if (CandidateService.isValidVotes(votes)) {
+            this.votes = votes;
+        } else {
+            System.out.println("Недопустимое значение ! (количество голосов не может быть отрицательным)");
+        }
     }
-
 }

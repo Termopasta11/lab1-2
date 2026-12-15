@@ -15,6 +15,7 @@ public class CandidateService {
         totalVoters = 300;
     }
 
+    // Посимвольная проверка фамилии: только буквы, пробел, дефис, точка; без цифр
     public static boolean isValidSurname(String value) {
         if (value == null) return false;
         String s = value.trim();

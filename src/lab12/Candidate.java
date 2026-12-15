@@ -24,7 +24,7 @@ public class Candidate {
         sc.nextLine(); // очистка буфера после числа
     }
 
-    // Старый конструктор оставлен для совместимости
+    // Старый конструктор (если где-то вызывается без параметров)
     public Candidate() {
         Scanner sc = new Scanner(System.in, "cp1251");
         System.out.print("Фамилия : ");
@@ -47,7 +47,7 @@ public class Candidate {
         if (CandidateService.isValidSurname(value)) {
             this.surname = value.trim();
         } else {
-            System.out.println("Недопустимое значение ! (фамилия должна содержать только буквы, пробел или дефис, без цифр)");
+            System.out.println("Недопустимое значение ! (фамилия должна содержать только буквы, пробел, дефис или точку, без цифр)");
         }
     }
 

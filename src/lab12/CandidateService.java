@@ -106,7 +106,8 @@ public class CandidateService {
     }
 
     public static void fillCandidates() {
-        Scanner sc = new Scanner(System.in, "cp1251");
+        Scanner sc = new Scanner(System.in);
+
         System.out.println("Введите общее количество избирателей=> ");
         if (sc.hasNextInt()) {
             setTotalVoters(sc.nextInt());
@@ -116,7 +117,7 @@ public class CandidateService {
             System.out.println("Недопустимое значение ! (введите целое число)");
         }
 
-        System.out.println("Введите количество кандидатов=> ");
+        System.out.println("Введите количество новых кандидатов=> ");
         int n = 0;
         if (sc.hasNextInt()) {
             n = sc.nextInt();
@@ -126,12 +127,21 @@ public class CandidateService {
             System.out.println("Недопустимое значение ! (введите целое число)");
         }
 
-        Candidate[] arr = new Candidate[n];
-        System.out.println("Введите информацию о кандидатах: ");
-        for (int i = 0; i < arr.length; i++) {
-            System.out.println("Кандидат " + (i + 1) + "=>");
-            arr[i] = new Candidate(sc);
+        if (n <= 0) return;
+
+        Candidate[] oldArr = candidates;
+        Candidate[] arr = new Candidate[oldArr.length + n];
+
+        for (int i = 0; i < oldArr.length; i++) {
+            arr[i] = oldArr[i];
         }
+
+        System.out.println("Введите информацию о новых кандидатах: ");
+        for (int i = 0; i < n; i++) {
+            System.out.println("Кандидат " + (oldArr.length + i + 1) + "=>");
+            arr[oldArr.length + i] = new Candidate(sc);
+        }
+
         candidates = arr;
     }
 

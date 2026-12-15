@@ -16,13 +16,36 @@ public class CandidateService {
     }
 
     public static boolean isValidSurname(String value) {
-        if (value == null || value.trim().isEmpty()) return false;
-        return value.trim().matches("[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z\\- .]{1,49}");
+        if (value == null) return false;
+        String s = value.trim();
+        if (s.length() < 2 || s.length() > 50) return false;
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            boolean isLetter = (ch >= 'А' && ch <= 'Я') || (ch >= 'а' && ch <= 'я')
+                    || ch == 'Ё' || ch == 'ё'
+                    || (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z');
+            boolean isAllowed = ch == ' ' || ch == '-' || ch == '.';
+            if (!isLetter && !isAllowed) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public static boolean isValidBirthDate(String value) {
-        if (value == null || value.trim().isEmpty()) return false;
-        return value.trim().matches("\\d{2}\\.\\d{2}\\.\\d{4}");
+        if (value == null) return false;
+        String s = value.trim();
+        if (s.length() != 10) return false;
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (i == 2 || i == 5) {
+                if (ch != '.') return false;
+            } else {
+                if (ch < '0' || ch > '9') return false;
+            }
+        }
+        return true;
     }
 
     public static boolean isValidVotes(int value) {
@@ -83,35 +106,23 @@ public class CandidateService {
 
     public static void fillCandidates() {
         Scanner sc = new Scanner(System.in, "cp1251");
-
-        while (true) {
-            System.out.println("Введите общее количество избирателей=> ");
-            if (sc.hasNextInt()) {
-                int tv = sc.nextInt();
-                sc.nextLine();
-                if (tv > 0) {
-                    setTotalVoters(tv);
-                    break;
-                }
-                System.out.println("Недопустимое значение ! (должно быть > 0)");
-            } else {
-                sc.nextLine();
-                System.out.println("Недопустимое значение ! (введите целое число)");
-            }
+        System.out.println("Введите общее количество избирателей=> ");
+        if (sc.hasNextInt()) {
+            setTotalVoters(sc.nextInt());
+            sc.nextLine();
+        } else {
+            sc.nextLine();
+            System.out.println("Недопустимое значение ! (введите целое число)");
         }
 
-        int n;
-        while (true) {
-            System.out.println("Введите количество кандидатов=> ");
-            if (sc.hasNextInt()) {
-                n = sc.nextInt();
-                sc.nextLine();
-                if (n > 0) break;
-                System.out.println("Недопустимое значение ! (должно быть > 0)");
-            } else {
-                sc.nextLine();
-                System.out.println("Недопустимое значение ! (введите целое число)");
-            }
+        System.out.println("Введите количество кандидатов=> ");
+        int n = 0;
+        if (sc.hasNextInt()) {
+            n = sc.nextInt();
+            sc.nextLine();
+        } else {
+            sc.nextLine();
+            System.out.println("Недопустимое значение ! (введите целое число)");
         }
 
         Candidate[] arr = new Candidate[n];

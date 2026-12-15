@@ -14,40 +14,17 @@ public class Candidate {
     }
 
     public Candidate(Scanner sc) {
-        while (true) {
-            System.out.print("Фамилия : ");
-            String s = sc.nextLine();
-            if (CandidateService.isValidSurname(s)) {
-                this.setSurname(s);
-                break;
-            }
-            System.out.println("Недопустимое значение ! (фамилия должна содержать только буквы, пробел, дефис или точку, без цифр)");
-        }
-
-        while (true) {
-            System.out.print("\tДата рождения : ");
-            String d = sc.nextLine();
-            if (CandidateService.isValidBirthDate(d)) {
-                this.setBirthDate(d);
-                break;
-            }
-            System.out.println("Недопустимое значение ! (дата должна быть в формате ДД.ММ.ГГГГ)");
-        }
-
-        while (true) {
-            System.out.print("\tКоличество голосов : ");
-            if (sc.hasNextInt()) {
-                int v = sc.nextInt();
-                sc.nextLine();
-                if (CandidateService.isValidVotes(v)) {
-                    this.setVotes(v);
-                    break;
-                }
-                System.out.println("Недопустимое значение ! (количество голосов не может быть отрицательным)");
-            } else {
-                sc.nextLine();
-                System.out.println("Недопустимое значение ! (введите целое число)");
-            }
+        System.out.print("Фамилия : ");
+        this.setSurname(sc.nextLine());
+        System.out.print("\tДата рождения : ");
+        this.setBirthDate(sc.nextLine());
+        System.out.print("\tКоличество голосов : ");
+        if (sc.hasNextInt()) {
+            this.setVotes(sc.nextInt());
+            sc.nextLine();
+        } else {
+            sc.nextLine();
+            System.out.println("Недопустимое значение ! (введите целое число)");
         }
     }
 

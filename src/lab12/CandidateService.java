@@ -19,13 +19,11 @@ public class CandidateService {
 
     public static boolean isValidSurname(String value) {
         if (value == null || value.trim().isEmpty()) return false;
-        // только буквы (рус/лат), пробел, дефис; длина 2..50; без цифр и спецсимволов
         return value.trim().matches("[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z\\- ]{1,49}");
     }
 
     public static boolean isValidBirthDate(String value) {
         if (value == null || value.trim().isEmpty()) return false;
-        // строго ДД.ММ.ГГГГ
         return value.trim().matches("\\d{2}\\.\\d{2}\\.\\d{4}");
     }
 
@@ -92,14 +90,16 @@ public class CandidateService {
         System.out.println("Введите общее количество избирателей=> ");
         setTotalVoters(sc.nextInt());
         sc.nextLine();
+
         System.out.println("Введите количество кандидатов=> ");
         int n = sc.nextInt();
         sc.nextLine();
+
         Candidate[] arr = new Candidate[n];
         System.out.println("Введите информацию о кандидатах: ");
         for (int i = 0; i < arr.length; i++) {
             System.out.println("Кандидат " + (i + 1) + "=>");
-            arr[i] = new Candidate();
+            arr[i] = new Candidate(sc); // <-- передаём тот же Scanner
         }
         candidates = arr;
     }

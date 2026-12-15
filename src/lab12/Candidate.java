@@ -13,6 +13,18 @@ public class Candidate {
         this.setVotes(votes);
     }
 
+    // Конструктор с передачей общего Scanner (используется из CandidateService)
+    public Candidate(Scanner sc) {
+        System.out.print("Фамилия : ");
+        this.setSurname(sc.nextLine());
+        System.out.print("\tДата рождения : ");
+        this.setBirthDate(sc.nextLine());
+        System.out.print("\tКоличество голосов : ");
+        this.setVotes(sc.nextInt());
+        sc.nextLine(); // очистка буфера после числа
+    }
+
+    // Старый конструктор оставлен для совместимости
     public Candidate() {
         Scanner sc = new Scanner(System.in, "cp1251");
         System.out.print("Фамилия : ");
@@ -21,6 +33,7 @@ public class Candidate {
         this.setBirthDate(sc.nextLine());
         System.out.print("\tКоличество голосов : ");
         this.setVotes(sc.nextInt());
+        sc.nextLine();
     }
 
     public String toString() {
